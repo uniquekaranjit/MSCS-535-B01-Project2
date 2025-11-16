@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Vulnerable Eval</title></head>
+<body>
+<input id="expression" placeholder="Enter math expression" />
+<button onclick="calculate()">Calculate</button>
+<div id="result"></div>
+<script>
+function calculate() {
+    const expr = document.getElementById("expression").value;
+    const result = eval(expr);
+    document.getElementById("result").textContent = "Result: " + result;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Vulnerable XSS</title></head>
+<body>
+<div id="greeting"></div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "guest";
+document.getElementById("greeting").innerHTML = "Hello, " + name; 
+</script>
+</body>
+</html>

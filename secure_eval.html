@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Secure Eval</title></head>
+<body>
+<input id="expression" placeholder="Enter math expression" />
+<button id="calcBtn">Calculate</button>
+<div id="result"></div>
+<script>
+function safeCalculate(expr) {
+    const safePattern = /^[0-9+\-*/().\s]+$/;
+    if (!safePattern.test(expr)) throw new Error("Invalid characters.");
+    const f = new Function("return (" + expr + ");");
+    return f();
+}
+document.getElementById("calcBtn").addEventListener("click", () => {
+    const expr = document.getElementById("expression").value;
+    const output = document.getElementById("result");
+    try {
+        const result = safeCalculate(expr);
+        output.textContent = "Result: " + result;
+    } catch (e) {
+        output.textContent = "Error: " + e.message;
+    }
+});
+</script>
+</body>
+</html>
